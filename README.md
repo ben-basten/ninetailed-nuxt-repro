@@ -1,75 +1,38 @@
-# Nuxt Minimal Starter
+# Ninetailed Nuxt Bug Reproduction
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+This is a minimal Nuxt reproduction for a bug in the `@ninetailed/experience.js-utils@7.18.1` package.
 
-## Setup
+Bootstrapped Nuxt with: `pnpm create nuxt@latest ninetailed-nuxt-repro`
 
-Make sure to install dependencies:
+## Steps to reproduce
 
-```bash
-# npm
-npm install
+1. `pnpm install`
+2. `pnpm build`
+3. `node .output/server/index.mjs`
+4. Open <http://localhost:3000>
+5. Observe the page loads with a 500. Check the server logs for the full error.
 
-# pnpm
-pnpm install
+## Error message
 
-# yarn
-yarn install
-
-# bun
-bun install
 ```
+ SyntaxError: Named export 'getAlpha2Codes' not found. The requested module 'i18n-iso-countries' is a CommonJS module, which may not support all module.exports as named exports.
+  CommonJS modules can always be imported via the default export, for example using:
 
-## Development Server
+  import pkg from 'i18n-iso-countries';
+  const { getAlpha2Codes } = pkg;
 
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
+      at ModuleJob._instantiate (node:internal/modules/esm/module_job:228:21)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+      at async ModuleJob.run (node:internal/modules/esm/module_job:337:5)
+      at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:651:26)
+      at async file:///Users/leslieromero/dev/ninetailed-nuxt-repro/.output/server/chunks/routes/renderer.mjs:113:24
+      at async Object.render (file:///Users/leslieromero/dev/ninetailed-nuxt-repro/.output/server/chunks/routes/renderer.mjs:303:20)
+      at async Object.handler (file:///Users/leslieromero/dev/ninetailed-nuxt-repro/.output/server/chunks/nitro/nitro.mjs:4871:22)
+      at async Object.handler (file:///Users/leslieromero/dev/ninetailed-nuxt-repro/.output/server/chunks/nitro/nitro.mjs:1661:19)
+      at async Server.toNodeHandle (file:///Users/leslieromero/dev/ninetailed-nuxt-repro/.output/server/chunks/nitro/nitro.mjs:1932:7),
+  statusCode: 500,
+  fatal: false,
+  unhandled: true,
+  statusMessage: undefined,
+  data: undefined
 ```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
