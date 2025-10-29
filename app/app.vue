@@ -1,6 +1,5 @@
 <template>
   <div>
-    {{ $ninetailed.profileState.status }}
     {{ items }}
     <NuxtRouteAnnouncer />
     <NuxtWelcome />
@@ -16,14 +15,4 @@ import {
 const items = ([{ id: "1" }] as ExperienceLike[])
   .filter(ExperienceMapper.isExperienceEntry)
   .map(ExperienceMapper.mapExperience);
-const { $ninetailed } = useNuxtApp();
-
-onMounted(() => {
-  $ninetailed.onSelectVariant(
-    { baseline: { id: "test" }, experiences: [] },
-    (variant) => {
-      console.log(variant);
-    }
-  );
-});
 </script>
